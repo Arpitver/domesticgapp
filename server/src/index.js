@@ -63,9 +63,12 @@ async function start() {
   console.log('✅ MongoDB connected');
   await User.init();
   if ((await User.estimatedDocumentCount()) === 0) {
-    console.log('🌱 Empty database – seeding demo data…');
-    await seedDatabase({ demoData: process.env.SEED_DEMO !== 'false' });
-    console.log('   admin@domesticgap.com / Admin@123 · customer@demo.com / Password@123 · provider@demo.com / Password@123');
+    const demoData = process.env.SEED_DEMO !== 'false';
+    console.log(`🌱 Empty database – seeding ${demoData ? 'demo' : 'production'} data…`);
+    await seedDatabase({ demoData });
+    if (demoData) {
+      console.log('   admin@domesticgap.com / Admin@123 · customer@demo.com / Password@123 · provider@demo.com / Password@123');
+    }
   }
   const server = http.createServer(createApp());
   initSocket(server, CLIENT_URL.split(','));

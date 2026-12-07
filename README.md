@@ -27,6 +27,13 @@ npm run build     # builds client/dist
 npm start         # Express serves the API, Socket.IO and the built React app on :5000
 ```
 
+### Deploy to Render
+1. Create a MongoDB Atlas database and copy its connection URI.
+2. In Render, choose **New → Blueprint** and connect this repository.
+3. When prompted, provide `MONGO_URI`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD`. Render generates `JWT_SECRET`.
+
+The Blueprint builds the React client and serves it with the API and Socket.IO from one Render web service. It disables demo accounts for production and seeds an admin account using the credentials you provide.
+
 ## Try the live tracking (2 browser windows)
 1. Window A: log in as **customer@demo.com** → *Book a Service* → pick **Electrician** → location → time → choose **Rahul Sharma** → confirm.
 2. Window B (private window): log in as **provider@demo.com** → *Incoming booking requests* → **Accept**.

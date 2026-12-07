@@ -34,10 +34,22 @@ const PROS = [
 const jitter = (n) => (Math.random() - 0.5) * n;
 
 export async function seedDatabase({ demoData = true } = {}) {
+  const adminEmail = process.env.ADMIN_EMAIL?.trim();
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!demoData && (!adminEmail || !adminPassword)) {
+    throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD are required when demo data is disabled.');
+  }
+
   const services = await Service.insertMany(SERVICES.map((s) => ({ ...s })));
   const byName = Object.fromEntries(services.map((s) => [s.name, s]));
 
-  await User.create({ name: 'Domestic-Gap Admin', email: 'admin@domesticgap.com', password: 'Admin@123', role: 'admin', phone: '9000000000' });
+  await User.create({
+    name: 'Domestic-Gap Admin',
+    email: demoData ? 'admin@domesticgap.com' : adminEmail.toLowerCase(),
+    password: demoData ? 'Admin@123' : adminPassword,
+    role: 'admin',
+    phone: '9000000000',
+  });
   if (!demoData) return;
 
   const customer = await User.create({
